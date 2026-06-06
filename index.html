@@ -3,194 +3,149 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Bolt Identifier · Guidestar Tutors</title>
-<meta name="description" content="Enter a measured diameter and length in millimetres to identify the closest matching standard bolt name and model." />
-
+<title>Bolt Identifier</title>
+<meta name="description" content="Enter a measured diameter and length in millimetres to identify the closest matching standard bolt — metric (ISO) or imperial (UNC/UNF)." />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&family=Montserrat:wght@400;500;600&family=Space+Mono:ital@0;1&display=swap" rel="stylesheet" />
-
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500&family=Montserrat:wght@400;500;600&family=Space+Mono&display=swap" rel="stylesheet" />
 <style>
-:root {
-  --bg:#f4efe6; --bg-2:#faf6ef; --surface:#fcfaf5; --surface-2:#f6f1e8;
-  --text:#1a1a1a; --text-2:#6b6560; --line:#2222221a; --line-soft:#22222210;
-  --shadow:18px 18px 48px -20px rgba(120,100,150,.28);
-  --c-peach:#ffb4a2; --c-coral:#ffc9b0; --c-butter:#ffe8a3; --c-sage:#a8c5a0;
-  --c-sky:#9db8d6; --c-lilac:#c3b0d8; --c-pink:#e8b4c8;
-  --accent:#b9a4d4; --accent-text:#1a1a1a;
-  --grad:conic-gradient(from 200deg at 50% 50%, var(--c-peach), var(--c-butter), var(--c-sage), var(--c-sky), var(--c-lilac), var(--c-pink), var(--c-peach));
-  --orb-opacity:.55; --grain-opacity:.035; --radius:22px; --radius-sm:14px; --maxw:1120px;
+:root{
+  --bg:#f4efe6; --bg-2:#faf6ef; --surface:#fcfaf5; --surface-2:#f3eee4;
+  --text:#1a1a1a; --text-2:#6b6560; --line:#22222218; --line-soft:#2222220e;
+  --shadow:0 24px 60px -34px rgba(90,70,120,.35);
+  --c-lilac:#c3b0d8; --c-sky:#9db8d6; --accent:#9a86bc; --accent-text:#1a1a1a;
+  --radius:20px; --radius-sm:13px; --maxw:1040px;
 }
-[data-theme="dark"] {
-  --bg:#16151a; --bg-2:#1c1a20; --surface:#232128; --surface-2:#2a2730;
-  --text:#f0ebe3; --text-2:#a39c92; --line:#f0ebe31a; --line-soft:#f0ebe310;
-  --shadow:18px 18px 52px -22px rgba(0,0,0,.7);
-  --accent:#c3b0d8; --accent-text:#16151a; --orb-opacity:.42; --grain-opacity:.05;
+[data-theme="dark"]{
+  --bg:#16151a; --bg-2:#1c1a20; --surface:#221f27; --surface-2:#2a2730;
+  --text:#f0ebe3; --text-2:#a39c92; --line:#f0ebe318; --line-soft:#f0ebe30e;
+  --shadow:0 24px 64px -34px rgba(0,0,0,.7);
+  --accent:#c3b0d8; --accent-text:#16151a;
 }
-* { box-sizing:border-box; margin:0; padding:0; }
-html { scroll-behavior:smooth; }
-body {
+*{box-sizing:border-box; margin:0; padding:0;}
+body{
   font-family:"Montserrat",system-ui,sans-serif; background:var(--bg); color:var(--text);
-  line-height:1.6; min-height:100vh; overflow-x:hidden; position:relative;
-  transition:background-color .3s ease,color .3s ease; -webkit-font-smoothing:antialiased;
+  line-height:1.6; min-height:100vh; -webkit-font-smoothing:antialiased;
+  transition:background-color .3s ease,color .3s ease;
 }
-body::before {
-  content:""; position:fixed; inset:0; pointer-events:none; z-index:0; opacity:var(--grain-opacity);
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-}
-.orb { position:fixed; border-radius:50%; filter:blur(60px); opacity:var(--orb-opacity); z-index:0; pointer-events:none; background:var(--grad); animation:drift 26s ease-in-out infinite alternate; }
-.orb.o1 { width:420px; height:420px; top:-120px; right:-80px; }
-.orb.o2 { width:360px; height:360px; bottom:-140px; left:-100px; animation-delay:-8s; }
-.orb.o3 { width:260px; height:260px; top:38%; left:46%; opacity:calc(var(--orb-opacity)*.6); animation-delay:-16s; }
-@keyframes drift { 0%{transform:translate(0,0) scale(1);} 50%{transform:translate(28px,-22px) scale(1.06);} 100%{transform:translate(-20px,18px) scale(.97);} }
-main, header, footer { position:relative; z-index:1; }
+.wrap{max-width:var(--maxw); margin:0 auto; padding:0 24px;}
 
-header { position:sticky; top:0; z-index:50; backdrop-filter:blur(14px); background:color-mix(in srgb, var(--bg) 72%, transparent); border-bottom:1px solid var(--line-soft); }
-.nav { max-width:var(--maxw); margin:0 auto; padding:14px 28px; display:flex; align-items:center; justify-content:space-between; gap:16px; }
-.brand { display:inline-flex; align-items:center; gap:9px; text-decoration:none; color:var(--text); }
-.brand svg { display:block; }
-.brand .word { font-family:"Fraunces",serif; font-weight:500; font-size:1.05rem; letter-spacing:.01em; }
-.brand .word span { font-style:italic; font-weight:400; font-size:.8em; opacity:.55; margin-left:2px; }
-.nav-right { display:flex; align-items:center; gap:14px; }
-.home-link { font-family:"Space Mono",monospace; font-size:.72rem; letter-spacing:.08em; text-transform:uppercase; text-decoration:none; color:var(--text-2); padding:7px 14px; border:1px solid var(--line); border-radius:999px; transition:color .2s,border-color .2s,background-color .2s; }
-.home-link:hover { color:var(--text); border-color:var(--accent); background:var(--surface); }
-.toggle { width:42px; height:42px; border-radius:50%; border:1px solid var(--line); background:var(--surface); color:var(--text); cursor:pointer; display:grid; place-items:center; transition:border-color .2s,transform .2s,background-color .3s; }
-.toggle:hover { border-color:var(--accent); transform:rotate(18deg); }
-.toggle svg { width:20px; height:20px; }
-.toggle .moon { display:none; }
-[data-theme="dark"] .toggle .sun { display:none; }
-[data-theme="dark"] .toggle .moon { display:block; }
+/* header */
+header{padding:26px 0 8px;}
+.bar{display:flex; align-items:center; justify-content:space-between; gap:16px;}
+.mark{display:inline-flex; align-items:center; gap:9px;}
+.mark svg{display:block;}
+.mark span{font-family:"Fraunces",serif; font-weight:500; font-size:1.08rem; letter-spacing:.01em;}
+.toggle{width:40px; height:40px; border-radius:50%; border:1px solid var(--line); background:var(--surface); color:var(--text); cursor:pointer; display:grid; place-items:center; transition:border-color .2s,transform .2s,background-color .3s;}
+.toggle:hover{border-color:var(--accent); transform:rotate(16deg);}
+.toggle svg{width:19px; height:19px;}
+.toggle .moon{display:none;}
+[data-theme="dark"] .toggle .sun{display:none;}
+[data-theme="dark"] .toggle .moon{display:block;}
 
-main { max-width:var(--maxw); margin:0 auto; padding:56px 28px 80px; }
-.eyebrow { font-family:"Space Mono",monospace; font-size:.74rem; letter-spacing:.16em; text-transform:uppercase; color:var(--text-2); display:inline-flex; align-items:center; gap:8px; }
-.eyebrow::before { content:"["; opacity:.5; }
-.eyebrow::after { content:"]"; opacity:.5; }
-.hero { text-align:center; margin-bottom:46px; }
-.hero h1 { font-family:"Fraunces",serif; font-weight:500; font-size:clamp(2.2rem,5.5vw,3.6rem); line-height:1.08; letter-spacing:-.01em; margin:16px 0 14px; }
-.hero h1 .spark { color:var(--accent); }
-.hero p { max-width:560px; margin:0 auto; color:var(--text-2); font-size:1.02rem; }
+/* hero */
+.hero{text-align:center; padding:40px 0 38px;}
+.eyebrow{font-family:"Space Mono",monospace; font-size:.72rem; letter-spacing:.18em; text-transform:uppercase; color:var(--text-2);}
+.hero h1{font-family:"Fraunces",serif; font-weight:500; font-size:clamp(2rem,5vw,3rem); line-height:1.1; margin:12px 0 10px;}
+.hero p{max-width:520px; margin:0 auto; color:var(--text-2); font-size:.98rem;}
 
-.grid { display:grid; grid-template-columns:minmax(0,0.92fr) minmax(0,1.08fr); gap:28px; align-items:start; }
-@media (max-width:860px){ .grid{ grid-template-columns:1fr; } }
-.card { background:var(--surface); border:1px solid var(--line-soft); border-radius:var(--radius); box-shadow:var(--shadow); padding:30px 30px 34px; position:relative; }
-.card .corner { position:absolute; top:14px; right:16px; font-family:"Space Mono",monospace; font-size:.66rem; letter-spacing:.14em; color:var(--text-2); opacity:.65; }
-.card h2 { font-family:"Fraunces",serif; font-weight:500; font-size:1.4rem; margin:6px 0 22px; }
+/* layout */
+.grid{display:grid; grid-template-columns:0.9fr 1.1fr; gap:24px; align-items:start; padding-bottom:60px;}
+@media (max-width:820px){ .grid{grid-template-columns:1fr;} }
+.card{background:var(--surface); border:1px solid var(--line-soft); border-radius:var(--radius); box-shadow:var(--shadow); padding:26px 26px 30px;}
 
-.field { margin-bottom:20px; }
-.field label { display:block; font-family:"Space Mono",monospace; font-size:.72rem; letter-spacing:.1em; text-transform:uppercase; color:var(--text-2); margin-bottom:8px; }
-.input-wrap { position:relative; }
-.input-wrap input { width:100%; font-family:"Montserrat",sans-serif; font-size:1.5rem; font-weight:500; color:var(--text); background:var(--bg-2); border:1px solid var(--line); border-radius:var(--radius-sm); padding:16px 64px 16px 18px; transition:border-color .2s,box-shadow .2s,background-color .3s; -moz-appearance:textfield; }
-.input-wrap input::-webkit-outer-spin-button, .input-wrap input::-webkit-inner-spin-button { -webkit-appearance:none; margin:0; }
-.input-wrap input:focus { outline:none; border-color:var(--accent); box-shadow:0 0 0 4px color-mix(in srgb, var(--accent) 28%, transparent); }
-.input-wrap .unit { position:absolute; right:18px; top:50%; transform:translateY(-50%); font-family:"Space Mono",monospace; font-size:.9rem; color:var(--text-2); }
-.field select { width:100%; font-family:"Montserrat",sans-serif; font-size:.95rem; color:var(--text); background:var(--bg-2); border:1px solid var(--line); border-radius:var(--radius-sm); padding:13px 16px; cursor:pointer; transition:border-color .2s,background-color .3s; }
-.field select:focus { outline:none; border-color:var(--accent); }
-.row { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
-@media (max-width:460px){ .row{ grid-template-columns:1fr; } }
-.btn { width:100%; font-family:"Montserrat",sans-serif; font-weight:600; font-size:.98rem; letter-spacing:.01em; color:var(--accent-text); background:linear-gradient(120deg, var(--c-lilac), var(--c-sky)); border:none; border-radius:999px; padding:15px; margin-top:6px; cursor:pointer; transition:transform .18s ease,box-shadow .22s ease,filter .2s; box-shadow:0 6px 22px -8px color-mix(in srgb, var(--accent) 70%, transparent); }
-.btn:hover { transform:translateY(-2px); filter:brightness(1.04); box-shadow:0 12px 30px -10px color-mix(in srgb, var(--accent) 80%, transparent); }
-.btn:active { transform:translateY(0); }
-.hint { margin-top:16px; font-size:.82rem; color:var(--text-2); line-height:1.5; }
-.error { color:#c0524a; font-family:"Space Mono",monospace; font-size:.78rem; margin-top:8px; min-height:1em; }
-[data-theme="dark"] .error { color:#e89b94; }
+label{display:block; font-family:"Space Mono",monospace; font-size:.7rem; letter-spacing:.1em; text-transform:uppercase; color:var(--text-2); margin-bottom:7px;}
+.field{margin-bottom:18px;}
+.row{display:grid; grid-template-columns:1fr 1fr; gap:14px;}
+@media (max-width:440px){ .row{grid-template-columns:1fr;} }
+.iw{position:relative;}
+.iw input{width:100%; font-family:"Montserrat",sans-serif; font-size:1.45rem; font-weight:500; color:var(--text); background:var(--bg-2); border:1px solid var(--line); border-radius:var(--radius-sm); padding:14px 56px 14px 16px; -moz-appearance:textfield; transition:border-color .2s,box-shadow .2s,background-color .3s;}
+.iw input::-webkit-outer-spin-button,.iw input::-webkit-inner-spin-button{-webkit-appearance:none; margin:0;}
+.iw input:focus{outline:none; border-color:var(--accent); box-shadow:0 0 0 4px color-mix(in srgb, var(--accent) 26%, transparent);}
+.iw .unit{position:absolute; right:16px; top:50%; transform:translateY(-50%); font-family:"Space Mono",monospace; font-size:.85rem; color:var(--text-2);}
+select{width:100%; font-family:"Montserrat",sans-serif; font-size:.92rem; color:var(--text); background:var(--bg-2); border:1px solid var(--line); border-radius:var(--radius-sm); padding:12px 14px; cursor:pointer; transition:border-color .2s,background-color .3s;}
+select:focus{outline:none; border-color:var(--accent);}
 
-.result-empty { display:grid; place-items:center; text-align:center; min-height:320px; color:var(--text-2); gap:14px; }
-.result-empty .arch { width:78px; height:92px; border:1.4px solid var(--line); border-radius:999px 999px 6px 6px; display:grid; place-items:center; opacity:.8; }
-.match-head { display:flex; align-items:flex-start; justify-content:space-between; gap:16px; flex-wrap:wrap; }
-.match-name { font-family:"Fraunces",serif; font-weight:500; font-size:1.85rem; line-height:1.12; }
-.match-model { font-family:"Space Mono",monospace; font-size:.82rem; letter-spacing:.06em; color:var(--text-2); margin-top:4px; }
-.conf-badge { font-family:"Space Mono",monospace; font-size:.68rem; letter-spacing:.1em; text-transform:uppercase; padding:6px 12px; border-radius:999px; border:1px solid var(--line); white-space:nowrap; }
-.conf-high { color:#3f7d52; border-color:#3f7d5255; background:#3f7d5212; }
-.conf-good { color:#8a7a3a; border-color:#8a7a3a55; background:#8a7a3a12; }
-.conf-low { color:#b06a47; border-color:#b06a4755; background:#b06a4712; }
-[data-theme="dark"] .conf-high { color:#8fcf9f; }
-[data-theme="dark"] .conf-good { color:#d8c47d; }
-[data-theme="dark"] .conf-low { color:#e6a079; }
-.designation { font-family:"Space Mono",monospace; font-size:1rem; letter-spacing:.04em; color:var(--text); background:var(--surface-2); border:1px dashed var(--line); border-radius:var(--radius-sm); padding:12px 16px; margin:20px 0 22px; text-align:center; }
-.specs { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin-bottom:22px; }
-@media (max-width:520px){ .specs{ grid-template-columns:1fr 1fr; } }
-.spec { background:var(--bg-2); border-radius:var(--radius-sm); padding:13px 14px; }
-.spec .k { font-family:"Space Mono",monospace; font-size:.62rem; letter-spacing:.12em; text-transform:uppercase; color:var(--text-2); }
-.spec .v { font-family:"Fraunces",serif; font-size:1.25rem; font-weight:500; margin-top:2px; }
-.spec .v small { font-size:.62em; color:var(--text-2); font-family:"Space Mono",monospace; }
-.dev-note { font-size:.82rem; color:var(--text-2); border-left:2px solid var(--accent); padding-left:12px; margin-bottom:24px; }
-.bolt-vis { display:grid; place-items:center; margin:6px 0 24px; }
-.bolt-vis svg { max-width:100%; height:auto; color:var(--text); }
-.alt-title { font-family:"Space Mono",monospace; font-size:.72rem; letter-spacing:.14em; text-transform:uppercase; color:var(--text-2); margin:4px 0 12px; }
-.alt { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:12px 16px; border:1px solid var(--line-soft); border-radius:var(--radius-sm); margin-bottom:8px; transition:border-color .18s,background-color .18s; }
-.alt:hover { border-color:var(--accent); background:var(--surface-2); }
-.alt .a-name { font-family:"Fraunces",serif; font-weight:500; font-size:1.02rem; }
-.alt .a-meta { font-family:"Space Mono",monospace; font-size:.7rem; color:var(--text-2); letter-spacing:.04em; }
-.alt .a-conf { font-family:"Space Mono",monospace; font-size:.72rem; color:var(--text-2); white-space:nowrap; }
-.fade-in { animation:fade .45s ease both; }
-@keyframes fade { from{ opacity:0; transform:translateY(8px); } to{ opacity:1; transform:none; } }
+.btn{width:100%; font-family:"Montserrat",sans-serif; font-weight:600; font-size:.96rem; color:var(--accent-text); background:linear-gradient(120deg,var(--c-lilac),var(--c-sky)); border:none; border-radius:999px; padding:14px; margin-top:4px; cursor:pointer; transition:transform .18s,box-shadow .22s,filter .2s; box-shadow:0 6px 20px -10px color-mix(in srgb, var(--accent) 70%, transparent);}
+.btn:hover{transform:translateY(-2px); filter:brightness(1.04);}
+.btn:active{transform:translateY(0);}
+.hint{margin-top:14px; font-size:.8rem; color:var(--text-2); line-height:1.5;}
+.error{color:#c0524a; font-family:"Space Mono",monospace; font-size:.76rem; margin-top:8px; min-height:1em;}
+[data-theme="dark"] .error{color:#e89b94;}
 
-footer { border-top:1px solid var(--line-soft); margin-top:40px; }
-.foot { max-width:var(--maxw); margin:0 auto; padding:30px 28px 44px; display:flex; align-items:center; justify-content:space-between; gap:16px; flex-wrap:wrap; font-family:"Space Mono",monospace; font-size:.72rem; letter-spacing:.06em; color:var(--text-2); }
-.foot a { color:var(--text-2); text-decoration:none; }
-.foot a:hover { color:var(--text); }
-@media (prefers-reduced-motion:reduce){ *{ animation:none !important; transition:none !important; } html{ scroll-behavior:auto; } }
+.card h2{font-family:"Fraunces",serif; font-weight:500; font-size:1.25rem; margin-bottom:18px;}
+
+/* results */
+.empty{display:grid; place-items:center; text-align:center; min-height:300px; color:var(--text-2); gap:14px;}
+.empty .arch{width:64px; height:78px; border:1.4px solid var(--line); border-radius:999px 999px 5px 5px; display:grid; place-items:center; opacity:.75; font-size:1.1rem;}
+.mhead{display:flex; align-items:flex-start; justify-content:space-between; gap:14px; flex-wrap:wrap;}
+.mname{font-family:"Fraunces",serif; font-weight:500; font-size:1.75rem; line-height:1.12;}
+.mtag{display:inline-block; font-family:"Space Mono",monospace; font-size:.6rem; letter-spacing:.14em; text-transform:uppercase; color:var(--text-2); border:1px solid var(--line); border-radius:999px; padding:2px 9px; margin-left:8px; vertical-align:middle;}
+.mmodel{font-family:"Space Mono",monospace; font-size:.8rem; letter-spacing:.05em; color:var(--text-2); margin-top:5px;}
+.conf{font-family:"Space Mono",monospace; font-size:.66rem; letter-spacing:.1em; text-transform:uppercase; padding:6px 12px; border-radius:999px; border:1px solid var(--line); white-space:nowrap;}
+.c-high{color:#3f7d52; border-color:#3f7d5255; background:#3f7d5212;}
+.c-good{color:#8a7a3a; border-color:#8a7a3a55; background:#8a7a3a12;}
+.c-low{color:#b06a47; border-color:#b06a4755; background:#b06a4712;}
+[data-theme="dark"] .c-high{color:#8fcf9f;} [data-theme="dark"] .c-good{color:#d8c47d;} [data-theme="dark"] .c-low{color:#e6a079;}
+.callout{font-family:"Space Mono",monospace; font-size:.95rem; letter-spacing:.03em; background:var(--surface-2); border:1px dashed var(--line); border-radius:var(--radius-sm); padding:11px 14px; margin:18px 0 20px; text-align:center;}
+.vis{display:grid; place-items:center; margin:4px 0 22px;}
+.vis svg{max-width:100%; height:auto; color:var(--text);}
+.specs{display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin-bottom:20px;}
+@media (max-width:500px){ .specs{grid-template-columns:1fr 1fr;} }
+.spec{background:var(--bg-2); border-radius:var(--radius-sm); padding:11px 13px;}
+.spec .k{font-family:"Space Mono",monospace; font-size:.58rem; letter-spacing:.12em; text-transform:uppercase; color:var(--text-2);}
+.spec .v{font-family:"Fraunces",serif; font-size:1.12rem; font-weight:500; margin-top:2px;}
+.spec .v small{font-size:.62em; color:var(--text-2); font-family:"Space Mono",monospace; letter-spacing:0;}
+.note{font-size:.8rem; color:var(--text-2); border-left:2px solid var(--accent); padding-left:12px; margin-bottom:22px;}
+.alt-t{font-family:"Space Mono",monospace; font-size:.7rem; letter-spacing:.14em; text-transform:uppercase; color:var(--text-2); margin:2px 0 11px;}
+.alt{display:flex; align-items:center; justify-content:space-between; gap:12px; padding:11px 14px; border:1px solid var(--line-soft); border-radius:var(--radius-sm); margin-bottom:8px; transition:border-color .18s,background-color .18s;}
+.alt:hover{border-color:var(--accent); background:var(--surface-2);}
+.alt .an{font-family:"Fraunces",serif; font-weight:500; font-size:1rem;}
+.alt .am{font-family:"Space Mono",monospace; font-size:.66rem; color:var(--text-2); letter-spacing:.04em;}
+.alt .ac{font-family:"Space Mono",monospace; font-size:.7rem; color:var(--text-2); white-space:nowrap;}
+.fade{animation:f .4s ease both;}
+@keyframes f{from{opacity:0; transform:translateY(8px);} to{opacity:1; transform:none;}}
+@media (prefers-reduced-motion:reduce){ *{animation:none!important; transition:none!important;} }
 </style>
 </head>
 <body>
-
-<div class="orb o1"></div>
-<div class="orb o2"></div>
-<div class="orb o3"></div>
-
-<header>
-  <nav class="nav">
-    <a class="brand" href="https://guidestartutors.github.io/Home/" aria-label="Guidestar Tutors home">
-      <svg width="26" height="26" viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" style="color: var(--text)">
-        <path d="M5 5 h4 M5 5 v4 M21 5 h-4 M21 5 v4 M5 21 h4 M5 21 v-4 M21 21 h-4 M21 21 v-4"/>
-        <path fill="currentColor" stroke="none" d="M13 6 l1.7 5.3 5.3 1.7 -5.3 1.7 -1.7 5.3 -1.7 -5.3 -5.3 -1.7 5.3 -1.7z"/>
-      </svg>
-      <span class="word">Guidestar <span>tutors</span></span>
-    </a>
-    <div class="nav-right">
-      <a class="home-link" href="https://guidestartutors.github.io/Home/">&larr; Home</a>
+<div class="wrap">
+  <header>
+    <div class="bar">
+      <span class="mark">
+        <svg width="24" height="24" viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" style="color:var(--text)">
+          <path d="M5 5 h4 M5 5 v4 M21 5 h-4 M21 5 v4 M5 21 h4 M5 21 v-4 M21 21 h-4 M21 21 v-4"/>
+          <path fill="currentColor" stroke="none" d="M13 6 l1.7 5.3 5.3 1.7 -5.3 1.7 -1.7 5.3 -1.7 -5.3 -5.3 -1.7 5.3 -1.7z"/>
+        </svg>
+        <span>Bolt Identifier</span>
+      </span>
       <button class="toggle" id="themeToggle" aria-label="Toggle dark mode">
-        <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
-          <circle cx="12" cy="12" r="4.2"/>
-          <path d="M12 2.5v2.4M12 19.1v2.4M4.6 4.6l1.7 1.7M17.7 17.7l1.7 1.7M2.5 12h2.4M19.1 12h2.4M4.6 19.4l1.7-1.7M17.7 6.3l1.7-1.7"/>
-        </svg>
-        <svg class="moon" viewBox="0 0 24 24" fill="currentColor">
-          <path d="M20 14.2A8.2 8.2 0 1 1 9.8 4 6.4 6.4 0 0 0 20 14.2z"/>
-        </svg>
+        <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.4M12 19.1v2.4M4.6 4.6l1.7 1.7M17.7 17.7l1.7 1.7M2.5 12h2.4M19.1 12h2.4M4.6 19.4l1.7-1.7M17.7 6.3l1.7-1.7"/></svg>
+        <svg class="moon" viewBox="0 0 24 24" fill="currentColor"><path d="M20 14.2A8.2 8.2 0 1 1 9.8 4 6.4 6.4 0 0 0 20 14.2z"/></svg>
       </button>
     </div>
-  </nav>
-</header>
+  </header>
 
-<main>
   <section class="hero">
-    <span class="eyebrow">Workshop Tools&nbsp;/&nbsp;01</span>
-    <h1>Bolt&nbsp;Identifier <span class="spark">&#10022;</span></h1>
-    <p>Measure a fastener's diameter and length in millimetres &mdash; we'll match it to the closest standard bolt and name its model.</p>
+    <span class="eyebrow">Fastener Lookup</span>
+    <h1>Identify a bolt by size</h1>
+    <p>Enter a measured diameter and length in millimetres. We match the closest standard — metric (ISO) or imperial (UNC/UNF) — and name it.</p>
   </section>
 
   <div class="grid">
     <div class="card">
-      <span class="corner">// MEASURE</span>
-      <h2>Your measurements</h2>
       <div class="row">
         <div class="field">
           <label for="dia">Diameter</label>
-          <div class="input-wrap">
-            <input id="dia" type="number" inputmode="decimal" step="0.1" min="0" placeholder="6.0" />
-            <span class="unit">mm</span>
-          </div>
+          <div class="iw"><input id="dia" type="number" inputmode="decimal" step="0.1" min="0" placeholder="6.0" /><span class="unit">mm</span></div>
         </div>
         <div class="field">
           <label for="len">Length</label>
-          <div class="input-wrap">
-            <input id="len" type="number" inputmode="decimal" step="0.5" min="0" placeholder="30" />
-            <span class="unit">mm</span>
-          </div>
+          <div class="iw"><input id="len" type="number" inputmode="decimal" step="0.5" min="0" placeholder="30" /><span class="unit">mm</span></div>
         </div>
       </div>
       <div class="field">
-        <label for="type">Fastener type (refines the model name)</label>
+        <label for="type">Fastener type</label>
         <select id="type">
           <option value="hex-ft">Hex bolt — fully threaded</option>
           <option value="hex-pt">Hex bolt — partially threaded</option>
@@ -198,184 +153,237 @@ footer { border-top:1px solid var(--line-soft); margin-top:40px; }
           <option value="button">Button head socket screw</option>
           <option value="csk">Countersunk socket screw</option>
           <option value="flange">Hex flange bolt</option>
-          <option value="pan">Pan head machine screw</option>
+          <option value="pan">Pan / machine screw</option>
         </select>
       </div>
-      <button class="btn" id="identifyBtn">Identify bolt &#10022;</button>
-      <div class="error" id="errorMsg"></div>
-      <p class="hint">
-        Measure the <strong>thread (shank) diameter</strong>, not the head, and the length from under the head to the tip
-        (countersunk types are measured overall). Diameters snap to the nearest ISO&nbsp;metric thread size.
-      </p>
+      <button class="btn" id="go">Identify &#10022;</button>
+      <div class="error" id="err"></div>
+      <p class="hint">Measure the <strong>thread (shank) diameter</strong>, not the head, and length from under the head to the tip (countersunk types: overall). Both inputs stay in millimetres even for imperial bolts.</p>
     </div>
 
     <div class="card">
-      <span class="corner">// MATCH</span>
       <h2>Closest match</h2>
-      <div id="results">
-        <div class="result-empty">
-          <div class="arch">&#10022;</div>
-          <p>Enter a diameter and length, then press <strong>Identify</strong>.</p>
-        </div>
+      <div id="out">
+        <div class="empty"><div class="arch">&#10022;</div><p>Enter a diameter and length, then press <strong>Identify</strong>.</p></div>
       </div>
     </div>
   </div>
-</main>
-
-<footer>
-  <div class="foot">
-    <span>&#10022; Guidestar Tutors &middot; Workshop Tools</span>
-    <a href="https://guidestartutors.github.io/Home/">guidestartutors.github.io/Home</a>
-  </div>
-</footer>
+</div>
 
 <script>
-/* THEME — unified key 'guidestar-theme', honour OS first */
-(function () {
-  var KEY = "guidestar-theme", saved;
-  try { saved = localStorage.getItem(KEY); } catch (e) { saved = null; }
-  var initial = saved || ((window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) ? "dark" : "light");
-  document.documentElement.setAttribute("data-theme", initial);
-  document.getElementById("themeToggle").addEventListener("click", function () {
-    var next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
-    document.documentElement.setAttribute("data-theme", next);
-    try { localStorage.setItem(KEY, next); } catch (e) {}
+/* theme (standalone, not linked to any hub) */
+(function(){
+  var K="bolt-id-theme", s;
+  try{ s=localStorage.getItem(K); }catch(e){ s=null; }
+  var init = s || ((window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) ? "dark":"light");
+  document.documentElement.setAttribute("data-theme", init);
+  document.getElementById("themeToggle").addEventListener("click",function(){
+    var n=document.documentElement.getAttribute("data-theme")==="dark"?"light":"dark";
+    document.documentElement.setAttribute("data-theme",n);
+    try{ localStorage.setItem(K,n); }catch(e){}
   });
 })();
 
-/* ISO metric coarse threads: nominal major diameter + coarse pitch */
-var THREADS = [
-  { size:"M2",dia:2.0,pitch:0.40 },{ size:"M2.5",dia:2.5,pitch:0.45 },{ size:"M3",dia:3.0,pitch:0.50 },
-  { size:"M3.5",dia:3.5,pitch:0.60 },{ size:"M4",dia:4.0,pitch:0.70 },{ size:"M5",dia:5.0,pitch:0.80 },
-  { size:"M6",dia:6.0,pitch:1.00 },{ size:"M8",dia:8.0,pitch:1.25 },{ size:"M10",dia:10.0,pitch:1.50 },
-  { size:"M12",dia:12.0,pitch:1.75 },{ size:"M14",dia:14.0,pitch:2.00 },{ size:"M16",dia:16.0,pitch:2.00 },
-  { size:"M18",dia:18.0,pitch:2.50 },{ size:"M20",dia:20.0,pitch:2.50 },{ size:"M22",dia:22.0,pitch:2.50 },
-  { size:"M24",dia:24.0,pitch:3.00 },{ size:"M27",dia:27.0,pitch:3.00 },{ size:"M30",dia:30.0,pitch:3.50 }
+var MM_PER_IN = 25.4;
+
+/* ---- METRIC: ISO coarse threads (+ common fine pitch) ---- */
+var THREADS_M = [
+  {s:"M2",d:2.0,p:0.40,pf:null},{s:"M2.5",d:2.5,p:0.45,pf:null},{s:"M3",d:3.0,p:0.50,pf:0.35},
+  {s:"M3.5",d:3.5,p:0.60,pf:null},{s:"M4",d:4.0,p:0.70,pf:0.50},{s:"M5",d:5.0,p:0.80,pf:0.50},
+  {s:"M6",d:6.0,p:1.00,pf:0.75},{s:"M8",d:8.0,p:1.25,pf:1.00},{s:"M10",d:10.0,p:1.50,pf:1.25},
+  {s:"M12",d:12.0,p:1.75,pf:1.25},{s:"M14",d:14.0,p:2.00,pf:1.50},{s:"M16",d:16.0,p:2.00,pf:1.50},
+  {s:"M18",d:18.0,p:2.50,pf:1.50},{s:"M20",d:20.0,p:2.50,pf:1.50},{s:"M22",d:22.0,p:2.50,pf:1.50},
+  {s:"M24",d:24.0,p:3.00,pf:2.00},{s:"M27",d:27.0,p:3.00,pf:2.00},{s:"M30",d:30.0,p:3.50,pf:2.00}
 ];
-var LENGTHS = [3,4,5,6,8,10,12,14,16,18,20,22,25,28,30,35,40,45,50,55,60,65,70,75,80,90,100,110,120,130,140,150,160,180,200,220,250];
+var LENGTHS_M = [3,4,5,6,8,10,12,14,16,18,20,22,25,28,30,35,40,45,50,55,60,65,70,75,80,90,100,110,120,130,140,150,160,180,200,220,250];
+
+/* ---- IMPERIAL: Unified threads (UNC / UNF TPI) ---- */
+var THREADS_I = [
+  {s:'#0',di:0.060,unc:null,unf:80},{s:'#1',di:0.073,unc:64,unf:72},{s:'#2',di:0.086,unc:56,unf:64},
+  {s:'#3',di:0.099,unc:48,unf:56},{s:'#4',di:0.112,unc:40,unf:48},{s:'#5',di:0.125,unc:40,unf:44},
+  {s:'#6',di:0.138,unc:32,unf:40},{s:'#8',di:0.164,unc:32,unf:36},{s:'#10',di:0.190,unc:24,unf:32},
+  {s:'#12',di:0.216,unc:24,unf:28},
+  {s:'1/4"',di:0.250,unc:20,unf:28},{s:'5/16"',di:0.3125,unc:18,unf:24},{s:'3/8"',di:0.375,unc:16,unf:24},
+  {s:'7/16"',di:0.4375,unc:14,unf:20},{s:'1/2"',di:0.500,unc:13,unf:20},{s:'9/16"',di:0.5625,unc:12,unf:18},
+  {s:'5/8"',di:0.625,unc:11,unf:18},{s:'3/4"',di:0.750,unc:10,unf:16},{s:'7/8"',di:0.875,unc:9,unf:14},
+  {s:'1"',di:1.000,unc:8,unf:12},{s:'1-1/8"',di:1.125,unc:7,unf:12},{s:'1-1/4"',di:1.250,unc:7,unf:12}
+];
+var LENGTHS_I = [
+  {l:'1/8"',i:0.125},{l:'3/16"',i:0.1875},{l:'1/4"',i:0.25},{l:'5/16"',i:0.3125},{l:'3/8"',i:0.375},
+  {l:'7/16"',i:0.4375},{l:'1/2"',i:0.5},{l:'5/8"',i:0.625},{l:'3/4"',i:0.75},{l:'7/8"',i:0.875},
+  {l:'1"',i:1.0},{l:'1-1/8"',i:1.125},{l:'1-1/4"',i:1.25},{l:'1-3/8"',i:1.375},{l:'1-1/2"',i:1.5},
+  {l:'1-3/4"',i:1.75},{l:'2"',i:2.0},{l:'2-1/4"',i:2.25},{l:'2-1/2"',i:2.5},{l:'2-3/4"',i:2.75},
+  {l:'3"',i:3.0},{l:'3-1/2"',i:3.5},{l:'4"',i:4.0},{l:'4-1/2"',i:4.5},{l:'5"',i:5.0},{l:'5-1/2"',i:5.5},
+  {l:'6"',i:6.0},{l:'7"',i:7.0},{l:'8"',i:8.0},{l:'9"',i:9.0},{l:'10"',i:10.0},{l:'12"',i:12.0}
+];
+
+/* ---- type -> name + standard per system ---- */
 var TYPES = {
-  "hex-ft":{ label:"Hex Bolt (fully threaded)",model:"ISO 4017 / DIN 933" },
-  "hex-pt":{ label:"Hex Bolt (partially threaded)",model:"ISO 4014 / DIN 931" },
-  "shcs":{ label:"Socket Head Cap Screw",model:"ISO 4762 / DIN 912" },
-  "button":{ label:"Button Head Socket Screw",model:"ISO 7380" },
-  "csk":{ label:"Countersunk Socket Screw",model:"ISO 10642 / DIN 7991" },
-  "flange":{ label:"Hex Flange Bolt",model:"DIN 6921 / ISO 4162" },
-  "pan":{ label:"Pan Head Machine Screw",model:"ISO 7045 / DIN 7985" }
+  "hex-ft":{label:"Hex Bolt (fully threaded)", m:"ISO 4017 / DIN 933", i:"ASME B18.2.1"},
+  "hex-pt":{label:"Hex Bolt (partially threaded)", m:"ISO 4014 / DIN 931", i:"ASME B18.2.1"},
+  "shcs":{label:"Socket Head Cap Screw", m:"ISO 4762 / DIN 912", i:"ASME B18.3"},
+  "button":{label:"Button Head Socket Screw", m:"ISO 7380", i:"ASME B18.3"},
+  "csk":{label:"Countersunk Socket Screw", m:"ISO 10642 / DIN 7991", i:"ASME B18.3"},
+  "flange":{label:"Hex Flange Bolt", m:"DIN 6921 / ISO 4162", i:"ASME B18.2.1"},
+  "pan":{label:"Pan / Machine Screw", m:"ISO 7045 / DIN 7985", i:"ASME B18.6.3"}
 };
 
-/* Weighted nearest-neighbour on (dia, length); diameter weighted heavily */
-function buildCandidates(measDia, measLen) {
-  var W_DIA = 3.0, W_LEN = 1.0, out = [];
-  for (var i = 0; i < THREADS.length; i++) {
-    var t = THREADS[i];
-    for (var j = 0; j < LENGTHS.length; j++) {
-      var L = LENGTHS[j];
-      if (L < t.dia * 0.6) continue;
-      var dDia = (t.dia - measDia) * W_DIA, dLen = (L - measLen) * W_LEN;
-      out.push({ thread:t, len:L, score:Math.sqrt(dDia*dDia + dLen*dLen) });
+var W_DIA = 3.0, W_LEN = 1.0;
+
+function buildCandidates(measDia, measLen, sys){
+  var out = [];
+  if(sys !== "imperial"){
+    for(var i=0;i<THREADS_M.length;i++){ var t=THREADS_M[i];
+      for(var j=0;j<LENGTHS_M.length;j++){ var L=LENGTHS_M[j];
+        if(L < t.d*0.6) continue;
+        var dd=(t.d-measDia)*W_DIA, dl=(L-measLen)*W_LEN;
+        out.push({sys:"metric", t:t, diaMM:t.d, lenMM:L, lenLabel:L+" mm",
+                  size:t.s, score:Math.sqrt(dd*dd+dl*dl)});
+      }
     }
   }
-  out.sort(function (a, b) { return a.score - b.score; });
+  if(sys !== "metric"){
+    for(var a=0;a<THREADS_I.length;a++){ var u=THREADS_I[a]; var dm=u.di*MM_PER_IN;
+      for(var b=0;b<LENGTHS_I.length;b++){ var Lo=LENGTHS_I[b]; var lm=Lo.i*MM_PER_IN;
+        if(lm < dm*0.6) continue;
+        var dd2=(dm-measDia)*W_DIA, dl2=(lm-measLen)*W_LEN;
+        out.push({sys:"imperial", t:u, diaMM:dm, lenMM:lm, lenLabel:Lo.l,
+                  size:u.s, score:Math.sqrt(dd2*dd2+dl2*dl2)});
+      }
+    }
+  }
+  out.sort(function(x,y){return x.score-y.score;});
   return out;
 }
-function confidence(c, measDia, measLen) {
-  var diaDev = Math.abs(c.thread.dia - measDia), lenDev = Math.abs(c.len - measLen);
-  var pct = 100 * Math.exp(-(diaDev / 0.7 + lenDev / 45));
-  return { pct:Math.round(Math.max(1, Math.min(100, pct))), diaDev:diaDev, lenDev:lenDev };
-}
-function confClass(pct) {
-  if (pct >= 85) return { cls:"conf-high", word:"High" };
-  if (pct >= 60) return { cls:"conf-good", word:"Good" };
-  return { cls:"conf-low", word:"Approx." };
-}
 
-/* Thin-line bolt drawing scaled to the match */
-function boltSVG(thread, len, typeKey) {
-  var W = 340, H = 150, cy = H / 2;
-  var shankLen = Math.max(60, Math.min(230, len * 1.5));
-  var shankR = Math.max(6, Math.min(26, thread.dia * 1.4));
-  var headW = shankR * 1.7, headH = shankR * 2.4, startX = 30, shankX = startX + headW;
-  var s = "1.4", p = [];
-  if (typeKey === "csk") {
-    p.push('<path d="M'+startX+' '+(cy-headH/2)+' L'+(shankX+6)+' '+(cy-shankR)+' L'+(shankX+6)+' '+(cy+shankR)+' L'+startX+' '+(cy+headH/2)+' Z" fill="none" stroke="currentColor" stroke-width="'+s+'"/>');
-  } else if (typeKey === "button" || typeKey === "pan") {
-    p.push('<path d="M'+startX+' '+(cy+headH/2)+' L'+startX+' '+(cy-headH/2+8)+' Q'+startX+' '+(cy-headH/2)+' '+(startX+8)+' '+(cy-headH/2)+' L'+shankX+' '+(cy-headH/2)+' L'+shankX+' '+(cy+headH/2)+' Z" fill="none" stroke="currentColor" stroke-width="'+s+'"/>');
-  } else {
-    p.push('<rect x="'+startX+'" y="'+(cy-headH/2)+'" width="'+headW+'" height="'+headH+'" rx="3" fill="none" stroke="currentColor" stroke-width="'+s+'"/>');
-    if (typeKey === "shcs") p.push('<rect x="'+(startX+headW*0.28)+'" y="'+(cy-headH*0.18)+'" width="'+(headW*0.44)+'" height="'+(headH*0.36)+'" rx="2" fill="none" stroke="currentColor" stroke-width="1"/>');
+function confidence(c, measDia, measLen){
+  var dDev=Math.abs(c.diaMM-measDia), lDev=Math.abs(c.lenMM-measLen);
+  var pct=100*Math.exp(-(dDev/0.7 + lDev/45));
+  return {pct:Math.round(Math.max(1,Math.min(100,pct))), dDev:dDev, lDev:lDev};
+}
+function confClass(p){ return p>=85?{c:"c-high",w:"High"}:p>=60?{c:"c-good",w:"Good"}:{c:"c-low",w:"Approx."}; }
+
+function threadSpec(c){
+  if(c.sys==="metric"){
+    return "M-thread &middot; " + c.t.p.toFixed(2) + " mm" + (c.t.pf ? " coarse / " + c.t.pf.toFixed(2) + " fine" : " pitch");
   }
-  var shankEnd = shankX + shankLen;
-  p.push('<line x1="'+shankX+'" y1="'+(cy-shankR)+'" x2="'+shankEnd+'" y2="'+(cy-shankR)+'" stroke="currentColor" stroke-width="'+s+'"/>');
-  p.push('<line x1="'+shankX+'" y1="'+(cy+shankR)+'" x2="'+shankEnd+'" y2="'+(cy+shankR)+'" stroke="currentColor" stroke-width="'+s+'"/>');
-  p.push('<line x1="'+shankEnd+'" y1="'+(cy-shankR)+'" x2="'+shankEnd+'" y2="'+(cy+shankR)+'" stroke="currentColor" stroke-width="'+s+'"/>');
-  var threadStart = (typeKey === "hex-pt") ? shankX + shankLen * 0.45 : shankX + 6;
-  var step = Math.max(5, shankR * 0.7);
-  for (var x = threadStart; x < shankEnd - 3; x += step)
-    p.push('<line x1="'+x+'" y1="'+(cy-shankR)+'" x2="'+(x+step*0.6)+'" y2="'+(cy+shankR)+'" stroke="currentColor" stroke-width="0.8" opacity="0.5"/>');
-  p.push('<text x="'+(shankX+shankLen/2)+'" y="'+(cy+shankR+22)+'" text-anchor="middle" font-family="Space Mono, monospace" font-size="11" fill="currentColor" opacity="0.75">'+len+' mm</text>');
-  p.push('<text x="'+(shankEnd+14)+'" y="'+(cy+4)+'" text-anchor="start" font-family="Space Mono, monospace" font-size="11" fill="currentColor" opacity="0.75">&#8960; '+thread.dia+'</text>');
+  var parts=[];
+  if(c.t.unc) parts.push(c.t.unc+" TPI UNC");
+  if(c.t.unf) parts.push(c.t.unf+" TPI UNF");
+  return parts.join(" \u00b7 ");
+}
+function threadCall(c){
+  if(c.sys==="metric") return c.t.s + " \u00d7 " + c.t.p.toFixed(2);
+  var base = c.t.s.replace(/"$/,'');
+  var p=[]; if(c.t.unc) p.push(base+"-"+c.t.unc+" UNC"); if(c.t.unf) p.push(base+"-"+c.t.unf+" UNF");
+  return p.join("  /  ");
+}
+function mm2in(mm){ return (mm/MM_PER_IN); }
+
+function boltSVG(diaMM, lenMM, typeKey){
+  var W=330,H=146,cy=H/2;
+  var shankLen=Math.max(58,Math.min(225,lenMM*1.45));
+  var shankR=Math.max(6,Math.min(26,diaMM*1.4));
+  var headW=shankR*1.7, headH=shankR*2.4, x0=28, sx=x0+headW, s="1.4", p=[];
+  if(typeKey==="csk"){
+    p.push('<path d="M'+x0+' '+(cy-headH/2)+' L'+(sx+6)+' '+(cy-shankR)+' L'+(sx+6)+' '+(cy+shankR)+' L'+x0+' '+(cy+headH/2)+' Z" fill="none" stroke="currentColor" stroke-width="'+s+'"/>');
+  } else if(typeKey==="button"||typeKey==="pan"){
+    p.push('<path d="M'+x0+' '+(cy+headH/2)+' L'+x0+' '+(cy-headH/2+8)+' Q'+x0+' '+(cy-headH/2)+' '+(x0+8)+' '+(cy-headH/2)+' L'+sx+' '+(cy-headH/2)+' L'+sx+' '+(cy+headH/2)+' Z" fill="none" stroke="currentColor" stroke-width="'+s+'"/>');
+  } else {
+    p.push('<rect x="'+x0+'" y="'+(cy-headH/2)+'" width="'+headW+'" height="'+headH+'" rx="3" fill="none" stroke="currentColor" stroke-width="'+s+'"/>');
+    if(typeKey==="shcs") p.push('<rect x="'+(x0+headW*0.28)+'" y="'+(cy-headH*0.18)+'" width="'+(headW*0.44)+'" height="'+(headH*0.36)+'" rx="2" fill="none" stroke="currentColor" stroke-width="1"/>');
+  }
+  var se=sx+shankLen;
+  p.push('<line x1="'+sx+'" y1="'+(cy-shankR)+'" x2="'+se+'" y2="'+(cy-shankR)+'" stroke="currentColor" stroke-width="'+s+'"/>');
+  p.push('<line x1="'+sx+'" y1="'+(cy+shankR)+'" x2="'+se+'" y2="'+(cy+shankR)+'" stroke="currentColor" stroke-width="'+s+'"/>');
+  p.push('<line x1="'+se+'" y1="'+(cy-shankR)+'" x2="'+se+'" y2="'+(cy+shankR)+'" stroke="currentColor" stroke-width="'+s+'"/>');
+  var ts=(typeKey==="hex-pt")?sx+shankLen*0.45:sx+6, step=Math.max(5,shankR*0.7);
+  for(var x=ts;x<se-3;x+=step) p.push('<line x1="'+x+'" y1="'+(cy-shankR)+'" x2="'+(x+step*0.6)+'" y2="'+(cy+shankR)+'" stroke="currentColor" stroke-width="0.8" opacity="0.5"/>');
   return '<svg viewBox="0 0 '+W+' '+H+'" xmlns="http://www.w3.org/2000/svg" width="'+W+'">'+p.join("")+'</svg>';
 }
 
-function render(measDia, measLen, typeKey) {
-  var cands = buildCandidates(measDia, measLen), best = cands[0], t = TYPES[typeKey];
-  var alts = [];
-  for (var i = 1; i < cands.length && alts.length < 3; i++) {
-    var c = cands[i];
-    var dup = (c.thread.size === best.thread.size && c.len === best.len);
-    var already = alts.some(function (a) { return a.thread.size === c.thread.size && a.len === c.len; });
-    if (!dup && !already) alts.push(c);
+function distinctAlts(cands, best, sys){
+  var alts=[];
+  for(var i=1;i<cands.length && alts.length<3;i++){
+    var c=cands[i];
+    if(c.sys===best.sys && c.size===best.size && c.lenMM===best.lenMM) continue;
+    if(alts.some(function(a){return a.sys===c.sys&&a.size===c.size&&a.lenMM===c.lenMM;})) continue;
+    alts.push(c);
   }
-  var conf = confidence(best, measDia, measLen), cc = confClass(conf.pct);
-  var diaWord = conf.diaDev < 0.05 ? "exactly matches" : "is " + conf.diaDev.toFixed(2) + " mm from";
-  var lenWord = conf.lenDev < 0.05 ? "exactly matches" : "is " + conf.lenDev.toFixed(1) + " mm from";
-
-  var html = '<div class="fade-in">'
-    + '<div class="match-head"><div>'
-    +   '<div class="match-name">' + best.thread.size + ' &times; ' + best.len + ' mm</div>'
-    +   '<div class="match-model">' + t.label + ' &middot; ' + t.model + '</div>'
-    + '</div><span class="conf-badge ' + cc.cls + '">' + cc.word + ' &middot; ' + conf.pct + '%</span></div>'
-    + '<div class="designation">' + t.label + ' — ' + best.thread.size + ' &times; ' + best.len + '</div>'
-    + '<div class="bolt-vis">' + boltSVG(best.thread, best.len, typeKey) + '</div>'
-    + '<div class="specs">'
-    +   '<div class="spec"><div class="k">Thread</div><div class="v">' + best.thread.size + '</div></div>'
-    +   '<div class="spec"><div class="k">Nominal &#8960;</div><div class="v">' + best.thread.dia + '<small> mm</small></div></div>'
-    +   '<div class="spec"><div class="k">Length</div><div class="v">' + best.len + '<small> mm</small></div></div>'
-    +   '<div class="spec"><div class="k">Pitch (coarse)</div><div class="v">' + best.thread.pitch.toFixed(2) + '<small> mm</small></div></div>'
-    +   '<div class="spec"><div class="k">Your &#8960;</div><div class="v">' + measDia + '<small> mm</small></div></div>'
-    +   '<div class="spec"><div class="k">Your length</div><div class="v">' + measLen + '<small> mm</small></div></div>'
-    + '</div>'
-    + '<div class="dev-note">Your diameter ' + diaWord + ' the ' + best.thread.size
-    +   ' nominal, and your length ' + lenWord + ' the standard ' + best.len + ' mm size.</div>';
-
-  if (alts.length) {
-    html += '<div class="alt-title">Other close matches</div>';
-    for (var k = 0; k < alts.length; k++) {
-      var a = alts[k], ac = confidence(a, measDia, measLen);
-      html += '<div class="alt"><div>'
-        + '<div class="a-name">' + a.thread.size + ' &times; ' + a.len + ' mm</div>'
-        + '<div class="a-meta">' + t.label + ' &middot; ' + t.model + '</div>'
-        + '</div><div class="a-conf">' + ac.pct + '%</div></div>';
+  // In auto mode, guarantee the best opposite-system option is visible (handles metric/imperial ambiguity)
+  if(sys==="auto"){
+    var other = best.sys==="metric" ? "imperial" : "metric";
+    var hasOther = alts.some(function(a){return a.sys===other;});
+    if(!hasOther){
+      for(var k=1;k<cands.length;k++){ if(cands[k].sys===other){ alts.pop(); alts.push(cands[k]); break; } }
     }
   }
-  html += '</div>';
-  document.getElementById("results").innerHTML = html;
+  return alts;
 }
 
-var diaEl = document.getElementById("dia"), lenEl = document.getElementById("len"),
-    typeEl = document.getElementById("type"), errEl = document.getElementById("errorMsg");
-function run() {
-  errEl.textContent = "";
-  var d = parseFloat(diaEl.value), l = parseFloat(lenEl.value);
-  if (isNaN(d) || isNaN(l)) { errEl.textContent = "Please enter both a diameter and a length."; return; }
-  if (d <= 0 || l <= 0)     { errEl.textContent = "Measurements must be greater than zero."; return; }
-  if (d > 60)               { errEl.textContent = "That diameter is beyond this tool's range (max ~M30 / 30 mm)."; return; }
-  if (l > 400)              { errEl.textContent = "That length is beyond this tool's range (max ~250 mm)."; return; }
-  render(d, l, typeEl.value);
+function render(measDia, measLen, typeKey, sys){
+  var cands=buildCandidates(measDia, measLen, sys), best=cands[0], t=TYPES[typeKey];
+  var conf=confidence(best, measDia, measLen), cc=confClass(conf.pct);
+  var alts=distinctAlts(cands, best, sys);
+
+  var name = best.size + " \u00d7 " + best.lenLabel;
+  var model = t.label + " \u00b7 " + (best.sys==="metric"?t.m:t.i);
+  var sysTag = best.sys==="metric" ? "Metric" : "Imperial";
+
+  var diaIn=mm2in(best.diaMM), lenIn=mm2in(best.lenMM);
+  var diaDisp = best.sys==="metric" ? (best.diaMM.toFixed(2)+'<small> mm</small>') : (best.diaMM.toFixed(2)+'<small> mm / '+best.t.di.toFixed(3)+'"</small>');
+  var lenDisp = best.sys==="metric" ? (best.lenMM+'<small> mm</small>') : (best.lenMM.toFixed(1)+'<small> mm / '+best.lenLabel+'</small>');
+
+  var dWord = conf.dDev<0.05 ? "matches exactly" : "is "+conf.dDev.toFixed(2)+" mm off";
+  var lWord = conf.lDev<0.05 ? "matches exactly" : "is "+conf.lDev.toFixed(1)+" mm off";
+
+  var html='<div class="fade">'
+    + '<div class="mhead"><div>'
+    +   '<div class="mname">'+name+'<span class="mtag">'+sysTag+'</span></div>'
+    +   '<div class="mmodel">'+model+'</div>'
+    + '</div><span class="conf '+cc.c+'">'+cc.w+' \u00b7 '+conf.pct+'%</span></div>'
+    + '<div class="callout">'+threadCall(best)+'</div>'
+    + '<div class="vis">'+boltSVG(best.diaMM, best.lenMM, typeKey)+'</div>'
+    + '<div class="specs">'
+    +   '<div class="spec"><div class="k">Size</div><div class="v">'+best.size+'</div></div>'
+    +   '<div class="spec"><div class="k">Nominal &#8960;</div><div class="v">'+diaDisp+'</div></div>'
+    +   '<div class="spec"><div class="k">Length</div><div class="v">'+lenDisp+'</div></div>'
+    +   '<div class="spec"><div class="k">Thread</div><div class="v" style="font-size:.8rem;line-height:1.4">'+threadSpec(best)+'</div></div>'
+    +   '<div class="spec"><div class="k">Your &#8960;</div><div class="v">'+measDia+'<small> mm</small></div></div>'
+    +   '<div class="spec"><div class="k">Your length</div><div class="v">'+measLen+'<small> mm</small></div></div>'
+    + '</div>'
+    + '<div class="note">Your diameter '+dWord+' the '+best.size+' nominal, and your length '+lWord+' the standard '+best.lenLabel+'.</div>';
+
+  if(alts.length){
+    html+='<div class="alt-t">Other close matches</div>';
+    for(var k=0;k<alts.length;k++){ var a=alts[k]; var ac=confidence(a, measDia, measLen);
+      html+='<div class="alt"><div>'
+        + '<div class="an">'+a.size+' \u00d7 '+a.lenLabel+' <span class="mtag">'+(a.sys==="metric"?"Metric":"Imperial")+'</span></div>'
+        + '<div class="am">'+t.label+' \u00b7 '+(a.sys==="metric"?t.m:t.i)+'</div>'
+        + '</div><div class="ac">'+ac.pct+'%</div></div>';
+    }
+  }
+  html+='</div>';
+  document.getElementById("out").innerHTML=html;
 }
-document.getElementById("identifyBtn").addEventListener("click", run);
-[diaEl, lenEl].forEach(function (el) { el.addEventListener("keydown", function (e) { if (e.key === "Enter") run(); }); });
-typeEl.addEventListener("change", function () { if (!isNaN(parseFloat(diaEl.value)) && !isNaN(parseFloat(lenEl.value))) run(); });
+
+/* wiring */
+var diaEl=document.getElementById("dia"), lenEl=document.getElementById("len"),
+    typeEl=document.getElementById("type"), errEl=document.getElementById("err");
+
+function valid(){ return !isNaN(parseFloat(diaEl.value)) && !isNaN(parseFloat(lenEl.value)); }
+function run(){
+  errEl.textContent="";
+  var d=parseFloat(diaEl.value), l=parseFloat(lenEl.value);
+  if(isNaN(d)||isNaN(l)){ errEl.textContent="Please enter both a diameter and a length."; return; }
+  if(d<=0||l<=0){ errEl.textContent="Measurements must be greater than zero."; return; }
+  if(d>60){ errEl.textContent="Diameter is beyond range (max ~M30 / 1-1/4\")."; return; }
+  if(l>400){ errEl.textContent="Length is beyond range (max ~250 mm / 10\")."; return; }
+  render(d,l,typeEl.value,"auto");
+}
+document.getElementById("go").addEventListener("click",run);
+[diaEl,lenEl].forEach(function(el){ el.addEventListener("keydown",function(e){ if(e.key==="Enter") run(); }); });
+typeEl.addEventListener("change",function(){ if(valid()) run(); });
 </script>
 </body>
 </html>
